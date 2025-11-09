@@ -90,6 +90,10 @@ nradio,c8-668gl|\
 zbtlink,zbt-z8102ax-v2-emmc)
 	ubootenv_add_mmc "u-boot-env" "" "0x0" "0x80000"
 	;;
+airopi,ax3|\
+peanutpi,r3s-mini)
+	ubootenv_add_uci_config "/dev/mtd1" "0x0" "0x10000" "0x10000"
+	;;
 glinet,gl-be14000)
 	envdev="$(find_mmc_part "u-boot-env")"
 	envcfg=/tmp/fw_env.config.detect

@@ -182,6 +182,7 @@ mediatek_setup_interfaces()
 	wavlink,wl-wnt100x3-ubootmod)
 		ucidef_set_interfaces_lan_wan eth0 eth1
 		;;
+	airopi,ax3|\
 	bazis,ax3000wm|\
 	cudy,m3000-v1|\
 	cudy,m3000-v1-ubootmod|\
@@ -200,7 +201,8 @@ mediatek_setup_interfaces()
 	glinet,gl-xe3000|\
 	openembed,som7981|\
 	openwrt,one|\
-	oray,pgy-x1pro)
+	oray,pgy-x1pro|\
+	peanutpi,r3s-mini)
 		ucidef_set_interfaces_lan_wan eth1 eth0
 		;;
 	dlink,aquila-pro-ai-e30-a1|\

@@ -161,6 +161,7 @@ platform_do_upgrade() {
 	case "$board" in
 	abt,asr3000|\
 	acer,predator-w6x-ubootmod|\
+	airopi,ax3|\
 	asus,rt-ax59u-ubi|\
 	asus,zenwifi-bt8-ubootmod|\
 	bananapi,bpi-r3|\
@@ -209,6 +210,7 @@ platform_do_upgrade() {
 	oray,pgy-x1pro|\
 	netcore,n60|\
 	netcore,n60-pro|\
+	peanutpi,r3s-mini|\
 	qihoo,360t7|\
 	qihoo,360t7-ubi|\
 	routerich,ax3000-ubootmod|\
@@ -427,6 +429,7 @@ platform_check_image() {
 	case "$board" in
 	abt,asr3000|\
 	acer,predator-w6x-ubootmod|\
+	airopi,ax3|\
 	asus,rt-ax59u-ubi|\
 	asus,zenwifi-bt8-ubootmod|\
 	bananapi,bpi-r3|\
@@ -471,6 +474,7 @@ platform_check_image() {
 	openwrt,one|\
 	oray,pgy-x1pro|\
 	netcore,n60|\
+	peanutpi,r3s-mini|\
 	qihoo,360t7|\
 	qihoo,360t7-ubi|\
 	routerich,ax3000-ubootmod|\
@@ -516,6 +520,7 @@ platform_check_image() {
 
 platform_copy_config() {
 	case "$(board_name)" in
+	airopi,ax3|\
 	bananapi,bpi-r3|\
 	bananapi,bpi-r3-mini|\
 	bananapi,bpi-r4|\
@@ -526,7 +531,8 @@ platform_copy_config() {
 	bananapi,bpi-r4-pro-8x|\
 	cmcc,rax3000m|\
 	gatonetworks,gdsp|\
-	mediatek,mt7988a-rfb)
+	mediatek,mt7988a-rfb|\
+	peanutpi,r3s-mini)
 		if [ "$CI_METHOD" = "emmc" ]; then
 			emmc_copy_config
 		fi

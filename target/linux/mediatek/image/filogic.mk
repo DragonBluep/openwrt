@@ -123,6 +123,12 @@ define Build/mstc-header
   mv $@.new $@
 endef
 
+define Build/single-part-gpt
+	ptgen -g -D -o $@.tmp -a 1 -l 1024 \
+		-t 0x2e -N $(if $(1),$(1),fit) -p $(CONFIG_TARGET_ROOTFS_PARTSIZE)M@1M
+	mv $@.tmp $@
+endef
+
 define Build/zyxel-fit-filogic
 	$(TOPDIR)/scripts/mkits-zyxel-fit-filogic.sh \
 		$@.its $@ "$(ZYXEL_MODEL_IDS)"
@@ -406,6 +412,30 @@ $(call Device/adtran_smartrg)
 		     mipi-dbi-ph240240t004-zar
 endef
 TARGET_DEVICES += smartrg_sdg-9000
+
+define Device/airopi_ax3
+  BLOCKSIZE := 64k
+  DEVICE_DTS_DIR := ../dts
+  DEVICE_DTS := mt7981b-airopi-ax3
+  DEVICE_DTS_OVERLAY := mt7981b-airopi-ax3-sdcard
+  DEVICE_DTC_FLAGS := --pad 4096
+  DEVICE_VENDOR := AiroPi
+  DEVICE_MODEL := AX3
+  DEVICE_PACKAGES := e2fsprogs fitblk f2fsck mkf2fs mt7981-wo-firmware \
+	kmod-hwmon-pwmfan kmod-mt7915e kmod-mt7981-firmware kmod-usb3
+  IMAGE_SIZE := $$(CONFIG_TARGET_ROOTFS_PARTSIZE)m
+  IMAGES := sysupgrade.itb
+  KERNEL := kernel-bin | lzma
+  IMAGE/sysupgrade.itb := append-kernel | \
+	fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb external-static-with-rootfs | \
+	pad-rootfs | append-metadata
+  ARTIFACTS := preloader.bin bl31-uboot.fip sdcard.img.gz
+  ARTIFACT/preloader.bin := mt7981-bl2 nor-ddr4-tiny
+  ARTIFACT/bl31-uboot.fip := mt7981-bl31-uboot airopi_ax3
+  ARTIFACT/sdcard.img.gz := single-part-gpt | pad-to 1M | \
+	append-image squashfs-sysupgrade.itb | pad-to 512 | check-size | libdeflate-gzip
+endef
+TARGET_DEVICES += airopi_ax3
 
 define Device/airpi_ap3000m
   DEVICE_VENDOR := Airpi
@@ -3561,6 +3591,30 @@ define Device/oray_pgy-x1pro
   ARTIFACT/preloader.bin := mt7981-bl2 spim-nand-ddr3-1866
 endef
 TARGET_DEVICES += oray_pgy-x1pro
+
+define Device/peanutpi_r3s-mini
+  BLOCKSIZE := 64k
+  DEVICE_DTS_DIR := ../dts
+  DEVICE_DTS := mt7981b-peanutpi-r3s-mini
+  DEVICE_DTS_OVERLAY := mt7981b-peanutpi-r3s-mini-sdcard
+  DEVICE_DTC_FLAGS := --pad 4096
+  DEVICE_VENDOR := Peanutpi
+  DEVICE_MODEL := R3S Mini
+  DEVICE_PACKAGES := e2fsprogs fitblk f2fsck mkf2fs mt7981-wo-firmware \
+	kmod-hwmon-pwmfan kmod-mt7915e kmod-mt7981-firmware kmod-usb3
+  IMAGE_SIZE := $$(CONFIG_TARGET_ROOTFS_PARTSIZE)m
+  IMAGES := sysupgrade.itb
+  KERNEL := kernel-bin | lzma
+  IMAGE/sysupgrade.itb := append-kernel | \
+	fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb external-static-with-rootfs | \
+	pad-rootfs | append-metadata
+  ARTIFACTS := preloader.bin bl31-uboot.fip sdcard.img.gz
+  ARTIFACT/preloader.bin := mt7981-bl2 nor-ddr4-tiny
+  ARTIFACT/bl31-uboot.fip := mt7981-bl31-uboot peanutpi_r3s-mini
+  ARTIFACT/sdcard.img.gz := single-part-gpt | pad-to 1M | \
+	append-image squashfs-sysupgrade.itb | pad-to 512 | check-size | libdeflate-gzip
+endef
+TARGET_DEVICES += peanutpi_r3s-mini
 
 define Device/qihoo_360t7-common
   DEVICE_VENDOR := Qihoo
