@@ -238,6 +238,18 @@ define U-Boot/mt7981_abt_asr3000
   DEPENDS:=+trusted-firmware-a-mt7981-spim-nand-ddr3
 endef
 
+define U-Boot/mt7981_airopi_ax3
+  NAME:=AiroPi AX3
+  BUILD_SUBTARGET:=filogic
+  BUILD_DEVICES:=airopi_ax3
+  UBOOT_CONFIG:=mt7981_airopi_ax3
+  UBOOT_IMAGE:=u-boot.fip
+  BL2_BOOTDEV:=nor-ddr4-tiny
+  BL2_SOC:=mt7981
+  FIP_COMPRESS:=1
+  DEPENDS:=+trusted-firmware-a-mt7981-nor-ddr4-tiny
+endef
+
 define U-Boot/mt7981_bazis-ax3000wm
   NAME:=BAZIS AX3000WM
   BUILD_SUBTARGET:=filogic
@@ -717,6 +729,18 @@ define U-Boot/mt7981_oray_pgy-x1pro
   BL2_SOC:=mt7981
   BL2_DDRTYPE:=ddr3-1866
   DEPENDS:=+trusted-firmware-a-mt7981-spim-nand-ddr3-1866
+endef
+
+define U-Boot/mt7981_peanutpi_r3s-mini
+  NAME:=Peanutpi R3S Mini
+  BUILD_SUBTARGET:=filogic
+  BUILD_DEVICES:=peanutpi_r3s-mini
+  UBOOT_CONFIG:=mt7981_peanutpi_r3s-mini
+  UBOOT_IMAGE:=u-boot.fip
+  BL2_BOOTDEV:=nor-ddr4-tiny
+  BL2_SOC:=mt7981
+  FIP_COMPRESS:=1
+  DEPENDS:=+trusted-firmware-a-mt7981-nor-ddr4-tiny
 endef
 
 define U-Boot/mt7981_rfb-spim-nand
@@ -1558,6 +1582,7 @@ UBOOT_TARGETS := \
 	mt7628_ravpower_rp-wd009 \
 	mt7629_rfb \
 	mt7981_abt_asr3000 \
+	mt7981_airopi_ax3 \
 	mt7981_bazis-ax3000wm \
 	mt7981_cmcc_a10 \
 	mt7981_cmcc_rax3000m-emmc-ddr3 \
@@ -1598,6 +1623,7 @@ UBOOT_TARGETS := \
 	mt7981_openwrt_one-snand \
 	mt7981_openwrt_one-nor \
 	mt7981_oray_pgy-x1pro \
+	mt7981_peanutpi_r3s-mini \
 	mt7981_rfb-spim-nand \
 	mt7981_rfb-emmc \
 	mt7981_rfb-nor \

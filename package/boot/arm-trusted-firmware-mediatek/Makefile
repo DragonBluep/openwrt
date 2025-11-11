@@ -154,6 +154,17 @@ define Trusted-Firmware-A/mt7981-nor-ddr4
   DDR_TYPE:=ddr4
 endef
 
+# 256k(bl2),64k(u-boot-env),64k(factory),512k(fip),-(firmware)
+define Trusted-Firmware-A/mt7981-nor-ddr4-tiny
+  NAME:=MediaTek MT7981 (SPI-NOR, DDR4, Tiny Layout)
+  BOOT_DEVICE:=nor
+  BUILD_SUBTARGET:=filogic
+  PLAT:=mt7981
+  DDR_TYPE:=ddr4
+  FIP_OFFSET:=0x60000
+  FIP_SIZE:=0x80000
+endef
+
 define Trusted-Firmware-A/mt7981-ram-ddr4
   NAME:=MediaTek MT7981 (RAM, DDR4)
   BOOT_DEVICE:=ram
@@ -770,6 +781,7 @@ TFA_TARGETS:= \
 	mt7981-emmc-ddr3-1866 \
 	mt7981-nor-ddr3 \
 	mt7981-nor-ddr4 \
+  mt7981-nor-ddr4-tiny \
 	mt7981-sdmmc-ddr3 \
 	mt7981-snand-ddr3 \
 	mt7981-spim-nand-ddr3 \
